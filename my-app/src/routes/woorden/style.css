@@ -1,0 +1,15 @@
+/*@reference '../app.css'; */
+
+
+[data-page="woorden"] {
+  border: solid 10px red;
+  
+   & > .title { 
+  color:rgb(13, 111, 29);
+
+
+}
+
+
+
+}

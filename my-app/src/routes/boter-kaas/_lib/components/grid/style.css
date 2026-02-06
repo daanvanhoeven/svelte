@@ -1,0 +1,44 @@
+[data-component="grid"] {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background: #fafafa;
+}
+
+.cell {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* X */
+.cell[data-value="1"]::before,
+.cell[data-value="1"]::after {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 8px;
+    background: #222;
+}
+.cell[data-value="1"]::before { transform: rotate(45deg); }
+.cell[data-value="1"]::after { transform: rotate(-45deg); }
+
+/* O */
+.cell[data-value="2"]::before {
+    content: "";
+    position: absolute;
+    width: 62%;
+    height: 62%;
+    border: 8px solid #222;
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+
