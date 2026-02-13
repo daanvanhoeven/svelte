@@ -1,20 +1,11 @@
 <script>
-    import { createEventDispatcher } from 'svelte';
+    // Functie die de parent meegeeft
+    // Wordt aangeroepen als er op een cel geklikt wordt
+    /** @type {(index: number) => void} */
+    export let onCellClick;
 
-    // cells: 0 = leeg, 1 = X, 2 = O
     /** @type {number[]} */
     export let cells = [];
-
-    const dispatch = createEventDispatcher();
-
-    // stuur index naar de pagina
-    /**
-     * @param {number} index
-     * @returns {void}
-     */
-    function handleClick(index) {
-        dispatch('cellclick', { index });
-    }
 </script>
 
 <div data-component="grid">
@@ -23,16 +14,18 @@
             class="cell"
             data-value={cell}
             tabindex="0"
-            on:click={() => handleClick(index)}
+            on:click={() => onCellClick(index)}
             on:keydown={(event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
-                    handleClick(index);
+                    onCellClick(index);
                 }
             }}
         ></div>
     {/each}
 </div>
 
+
 <style src="./style.css"></style> 
 
+    
