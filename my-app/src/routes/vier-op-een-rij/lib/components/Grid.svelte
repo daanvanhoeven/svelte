@@ -7,7 +7,7 @@
     {#each board as row}
         {#each row as cell, col}
             <button
-                class="h-14 w-14 rounded-full bg-white flex items-center justify-center"
+                class="h-14 w-14 rounded-full bg-white flex items-center justify-center overflow-visible relative"
                 on:click={() => onColumnClick(col)}
             >
                 {#if cell === "rood"}
@@ -21,18 +21,16 @@
 </div>
 
 <style>
-    @keyframes drop {
-        from {
-            transform: translateY(-200px);
-            opacity: 0;
-        }
-        to {
-            transform: translateY(0);
-            opacity: 1;
-        }
+@keyframes drop {
+    0% {
+        transform: translateY(-450px);
     }
+    100% {
+        transform: translateY(0);
+    }
+}
 
-    .animate-drop {
-        animation: drop 0.2s ease-out;
-    }
+.animate-drop {
+    animation: drop 0.5s ease-out;
+}
 </style>
